@@ -428,7 +428,7 @@ async function tour(from){const id=++tourId;playing=true;setPlayBtn();wake();
   if(idx>0)sfx("sfx_whoosh",.22);
   const sc=smoothTo(Math.max(0,y));await sleep(p.dataset.vo?200:0);if(!p.dataset.vo)await sc;if(id!==tourId||!playing)return;
   p.classList.add("on");$("#prog").style.width=((idx+1)/ps.length*100)+"%";
-  if(p.dataset.bism)sfx("sfx_chime",.35,.1);
+  if(p.dataset.bism)sfx("sfx_chime",.18,.1);
   if(!p.dataset.vo)setTimeout(()=>cueAll(p),300);
   if(p.dataset.vo){await Promise.all([sc,playVO(+p.dataset.vo,p)]);if(id!==tourId||!playing)return;cueAll(p);await sleep(HOLD[p.dataset.vo]||300)}
   else if(p.tagName==="FOOTER"){sfx("sfx_chime",.35,.4);petals(8000)}
