@@ -323,7 +323,7 @@ function pn(img,vo,inner,extra=""){return`<section class="pn" ${vo?`data-vo="${v
 function build(){
  const L=T[st.lang],l=st.lang,Z=ED.zones;
  const evs=C.events.filter(e=>st.mode!=="dawat"||e.id==="dawat");
- let H=pn("02","00",`<div class="z" style="${Z.bism}">${rv('<p class="bism"><span class="inkw rtl" data-cue="~" style="--d:3.4s"><span class="ink gold">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span></span></p>','',0)}${O(1)}${rv(`<p class="lead" style="font-size:16px">${L.bism}</p>`,'',2)}</div>`,'data-bism="1"');
+ let H=pn("02","00",`<div class="z" style="${Z.bism}">${rv('<p class="bism"><span class="inkw rtl" data-cue="~" style="--d:2s"><span class="ink gold">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span></span></p>','',0)}${O(1)}${rv(`<p class="lead" style="font-size:16px">${L.bism}</p>`,'',2)}</div>`,'data-bism="1"');
  H+=pn("00",1,`<div class="z" style="${Z.hero}">${rv(`<p class="small">${L.heroTop}</p>`,'',0)}${rv(`<h2 data-cue="दिल|warmly" class="gold">${L.heroH}</h2>`,'zoom',1)}${O(2)}${rv(`<p data-cue="दावत|invites" class="cpl gold">${l=="en"?"Insha &amp; Rafid":"इंशा & राफ़िद"}</p>`,'wipe',3)}${rv(`<div data-cue="दावत|invites" class="ham">${L.ham}</div>`,'zoom',4)}${rv(`<p data-cue="दावत|invites" class="cpl gold">${l=="en"?"Hiba &amp; Ali Yasha":"हिबा & अली याशा"}</p>`,'wipe',5)}${rv(`<p data-cue="दावत|invites" class="tm" style="margin-top:8px">${L.heroDate}</p>`,'',6)}</div>`);
  H+=pn("03",2,`<div class="z" style="${Z.aqd}">${rv(`<h2 class="gold">${L.aqd}</h2>`,'zoom',0)}${O(1)}${rv(`<p class="lead" style="font-size:${l=="en"?18:17}px;line-height:1.7;margin-bottom:10px">${L.l1}</p>`,'',2)}${rv(`<p class="lead" style="font-size:${l=="en"?16.5:15.5}px;line-height:1.8">${L.inv}</p>`,'',3)}</div>`);
  L.couples.forEach((x,i)=>{H+=pn(i?"05":"04",3+i,`<div class="z lo">${rv(`<p class="small">${L.bride}</p>`,'',0)}${rv(`<p class="nm"><span class="inkw" data-cue="${i?"हिबा|hiba":"इंशा|insha"}" data-end="शेख़|sheikh"><span class="ink gold">${x[0]}</span></span></p>`,'',1)}${rv(`<p class="par">${x[1]}</p>`,'',2)}${rv(`<div data-cue="${i?"अली|ali":"राफ़िद|rafid"}" class="ham">${L.ham}</div>`,'zoom',3)}${rv(`<p data-cue="${i?"अली|ali":"राफ़िद|rafid"}" class="small">${L.groom}</p>`,'',4)}${rv(`<p class="nm"><span class="inkw" data-cue="${i?"अली|ali":"राफ़िद|rafid"}" data-end="${i?"पठान|pathan":"अख़्तर|akhtar"}"><span class="ink gold">${x[2]}</span></span></p>`,'',5)}${rv(`<p data-cue="${i?"अली|ali":"राफ़िद|rafid"}" class="par">${x[3]}</p>`,'',6)}</div>`)});
@@ -428,7 +428,7 @@ async function tour(from){const id=++tourId;playing=true;setPlayBtn();wake();
   if(idx>0)sfx("sfx_whoosh",.22);
   const sc=smoothTo(Math.max(0,y));await sleep(p.dataset.vo?200:0);if(!p.dataset.vo)await sc;if(id!==tourId||!playing)return;
   p.classList.add("on");$("#prog").style.width=((idx+1)/ps.length*100)+"%";
-  if(p.dataset.bism)sfx("sfx_chime",.18,.1);
+  if(p.dataset.bism){sfx("sfx_chime",.18,.1);cueAll(p)}
   if(!p.dataset.vo)setTimeout(()=>cueAll(p),300);
   if(p.dataset.vo){await Promise.all([sc,playVO(+p.dataset.vo,p)]);if(id!==tourId||!playing)return;cueAll(p);await sleep(HOLD[p.dataset.vo]||300)}
   else if(p.tagName==="FOOTER"){sfx("sfx_chime",.35,.4);petals(8000)}
